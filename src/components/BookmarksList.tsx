@@ -57,7 +57,7 @@ export default function BookmarksList() {
           {bookmarks.map((c) => (
             <li
               key={`${c.name}-${c.stream}`}
-              className="flex flex-wrap items-center justify-between gap-3 p-4 transition-colors hover:bg-slate-50 hover:border-indigo-200 border border-slate-200 rounded-xl"
+              className="flex flex-wrap items-center justify-between gap-3 p-4 transition-colors hover:bg-slate-100 hover:border-indigo-400 border border-slate-300 rounded-xl"
             >
               <div className="min-w-0">
                 <a

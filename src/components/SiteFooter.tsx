@@ -32,7 +32,7 @@ export default function SiteFooter() {
             </p>
           </div>
         </div>
-        <div className="mt-8 flex flex-col gap-3 border-t border-slate-200 pt-6 font-mono text-[10px] uppercase tracking-[0.18em] text-slate-500 sm:flex-row sm:items-center sm:justify-between">
+        <div className="mt-8 flex flex-col gap-3 border-t border-slate-200 pt-6 font-mono text-[10px] uppercase tracking-[0.18em] text-slate-700 sm:flex-row sm:items-center sm:justify-between">
           <span>GuidePath — made for Indian students</span>
           <span>Admissions 2026–27</span>
           <span>© {new Date().getFullYear()} GuidePath Counselling</span>

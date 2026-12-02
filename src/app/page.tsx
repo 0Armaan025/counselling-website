@@ -69,7 +69,7 @@ export default function Home() {
         <button
           onClick={() => setOpen((o) => !o)}
           aria-label="Open menu"
-          className="btn-ghost flex items-center gap-2 whitespace-nowrap"
+          className="btn-ghost flex items-center gap-2 whitespace-nowrap cursor-interactive"
         >
           <span className="font-mono text-[10px] uppercase tracking-wider">menu</span>
           <ArrowRight
@@ -80,10 +80,10 @@ export default function Home() {
           />
         </button>
         {open && (
-          <div className="mt-2 card p-3 w-48 shadow-lg shadow-slate-200/50 animate-slide-down">
+          <div className="mt-2 card p-4 w-48 shadow-xl animate-slide-down cursor-interactive">
             <Link
               href="/chatbot"
-              className="flex items-center gap-2 p-2 rounded-2xl border border-slate-200 hover:bg-indigo-50 text-sm font-sans transition-colors"
+              className="flex items-center gap-2 p-3 rounded-2xl border border-slate-300 hover:bg-indigo-100 text-sm font-sans transition-colors cursor-interactive"
             >
               <Bot size={14} strokeWidth={2} aria-hidden />
               AI Counsellor
@@ -92,42 +92,44 @@ export default function Home() {
         )}
       </div>
 
-      <main className="flex-1 flex flex-col items-center justify-center pt-24 pb-20 px-6">
-        <p className="eyebrow mb-12 text-center">Choose your path after Class 12</p>
-        <h1 className="hero-title">What would you like to pursue?</h1>
-        <div className="flex flex-col sm:flex-row gap-6 items-center justify-center w-full max-w-xs sm:max-w-none">
-          {CATEGORIES.map((cat) => {
-            const stream = streams.find((s) => s.id === cat.streamId);
-            return (
-              <button
-                key={cat.id}
-                onClick={() => enterCategory(cat)}
-                className="stream-card group"
-                style={{ borderColor: cat.accent + "40" }}
-              >
-                <span className="icon-wrap" style={{ backgroundColor: cat.accent + "10" }}>
-                  <span
-                    className="text-indigo-600"
-                    style={{ color: cat.accent }}
-                  >
-                    {cat.id === "med" && <span aria-hidden>🏥</span>}
-                    {cat.id === "non-med" && <span aria-hidden>⚙️</span>}
-                    {cat.id === "commerce" && <span aria-hidden>📊</span>}
-                    {cat.id === "humanities" && <span aria-hidden>🎨</span>}
+      <main className="flex-1 flex flex-col items-center justify-center pt-32 pb-24 px-6">
+        <div className="w-full max-w-4xl">
+          <p className="eyebrow mb-16 text-center">Choose your path after Class 12</p>
+          <h1 className="hero-title">What would you like to pursue?</h1>
+          <p className="hero-sub">
+            Explore degrees, compare entrance exams and open the official admission forms of India&#39;s leading colleges.
+          </p>
+          <div className="flex flex-col sm:flex-row gap-5 items-center justify-center w-full max-w-xs sm:max-w-none">
+            {CATEGORIES.map((cat) => {
+              const stream = streams.find((s) => s.id === cat.streamId);
+              return (
+                <button
+                  key={cat.id}
+                  onClick={() => enterCategory(cat)}
+                  className="stream-card group cursor-interactive"
+                  style={{ borderColor: cat.accent + "40" }}
+                >
+                  <span className="icon-wrap" style={{ backgroundColor: cat.accent + "1a" }}>
+                    <span className="text-indigo-600" style={{ color: cat.accent }}>
+                      {cat.id === "med" && <span aria-hidden>🏥</span>}
+                      {cat.id === "non-med" && <span aria-hidden>⚙️</span>}
+                      {cat.id === "commerce" && <span aria-hidden>📊</span>}
+                      {cat.id === "humanities" && <span aria-hidden>🎨</span>}
+                    </span>
                   </span>
-                </span>
-                <span className="title">{cat.name}</span>
-                <span className="tagline">{cat.tagline}</span>
-                <span className="cta">
-                  Click to explore <ArrowRight size={12} strokeWidth={2} className="inline ml-1 translate-y-0.5" aria-hidden />
-                </span>
-              </button>
-            );
-          })}
+                  <span className="title">{cat.name}</span>
+                  <span className="tagline">{cat.tagline}</span>
+                  <span className="cta">
+                    Click to explore <ArrowRight size={12} strokeWidth={2} className="inline ml-1 translate-y-0.5" aria-hidden />
+                  </span>
+                </button>
+              );
+            })}
+          </div>
+          <p className="mt-20 font-mono text-[10px] uppercase tracking-[0.2em] text-slate-600 text-center">
+            Click any path to hear it and explore its degrees and top colleges
+          </p>
         </div>
-        <p className="mt-16 font-mono text-[10px] uppercase tracking-[0.2em] text-slate-400 text-center">
-          Click any path to hear it and explore its degrees and top colleges
-        </p>
       </main>
     </div>
   );

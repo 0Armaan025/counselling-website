@@ -13,7 +13,7 @@ export default function SiteHeader() {
           <span className="font-display text-lg font-semibold tracking-tight text-slate-900">
             GuidePath
           </span>
-          <span className="hidden font-mono text-[10px] uppercase tracking-[0.18em] text-slate-500 sm:inline">
+          <span className="hidden font-mono text-[10px] uppercase tracking-[0.18em] text-slate-700 sm:inline">
             Post-12th Counselling
           </span>
         </Link>

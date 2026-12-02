@@ -36,7 +36,7 @@ export default function StreamComparison() {
           <button
             onClick={swap}
             disabled={swapping}
-            className="ml-auto hidden h-9 w-9 shrink-0 items-center justify-center border border-slate-200 text-slate-700 transition-all hover:bg-indigo-50 hover:text-indigo-700 hover:border-indigo-200 disabled:opacity-50 sm:inline-flex active:scale-95 cursor-pointer"
+            className="ml-auto hidden h-9 w-9 shrink-0 items-center justify-center border border-slate-300 text-slate-700 transition-all hover:bg-indigo-100 hover:text-indigo-700 hover:border-indigo-400 disabled:opacity-50 sm:inline-flex active:scale-95 cursor-pointer"
             aria-label="Swap streams"
             title="Swap streams"
           >
@@ -57,7 +57,7 @@ export default function StreamComparison() {
                 <button
                   onClick={swap}
                   disabled={swapping}
-                  className="inline-flex h-7 w-7 items-center justify-center border border-slate-200 text-slate-700 transition-all hover:bg-indigo-50 hover:text-indigo-700 hover:border-indigo-200 disabled:opacity-50 sm:hidden active:scale-95 cursor-pointer"
+                  className="inline-flex h-7 w-7 items-center justify-center border border-slate-300 text-slate-700 transition-all hover:bg-indigo-100 hover:text-indigo-700 hover:border-indigo-400 disabled:opacity-50 sm:hidden active:scale-95 cursor-pointer"
                   aria-label="Swap streams"
                 >
                   <ArrowLeft size={13} strokeWidth={2} aria-hidden />

@@ -166,7 +166,7 @@ export default function StreamQuiz() {
             <button
               key={opt.streamId}
               onClick={() => handlePick(opt)}
-              className="flex w-full items-center justify-between gap-3 border border-slate-200 bg-white p-4 text-left transition-all hover:border-indigo-200 hover:shadow-md hover:shadow-slate-200/50 cursor-pointer"
+              className="flex w-full items-center justify-between gap-3 border border-slate-300 bg-white p-4 text-left transition-all hover:border-indigo-400 hover:shadow-md hover:shadow-slate-200/40 cursor-pointer"
             >
               <span className="text-sm font-semibold text-slate-900">{opt.label}</span>
               <span className="shrink-0 font-mono text-[10px] text-slate-700 font-semibold">+{opt.points}</span>

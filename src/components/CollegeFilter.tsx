@@ -181,7 +181,7 @@ export default function CollegeFilter() {
         </div>
 
         {filtered.length === 0 ? (
-          <p className="border border-slate-200 p-6 rounded-xl text-sm text-slate-900 bg-slate-50">
+          <p className="border border-slate-300 p-8 rounded-2xl text-sm text-slate-800 bg-white">
             No colleges match your filters. Try broadening the search.
           </p>
         ) : (
@@ -189,7 +189,7 @@ export default function CollegeFilter() {
             {filtered.map((c) => (
               <li
                 key={`${c.name}-${c.stream}`}
-                className="flex flex-wrap items-center justify-between gap-3 p-4 transition-colors hover:bg-slate-50 hover:border-indigo-200 border border-slate-200 rounded-xl"
+                className="flex flex-wrap items-center justify-between gap-3 p-4 transition-colors hover:bg-slate-100 hover:border-indigo-400 border border-slate-300 rounded-xl"
               >
                 <div className="min-w-0">
                   <a
@@ -199,7 +199,7 @@ export default function CollegeFilter() {
                     className="inline-flex items-center gap-1.5 font-display text-base font-semibold leading-snug text-slate-900 underline-offset-4 hover:text-indigo-600 hover:underline"
                   >
                     {c.name}
-                    <MapPin size={11} aria-hidden className="shrink-0 text-slate-500" />
+                    <MapPin size={11} aria-hidden className="shrink-0 text-slate-600" />
                   </a>
                   <p className="mt-1 font-mono text-[10px] uppercase tracking-[0.1em] text-slate-700 font-semibold">
                     {c.city}, {c.state} · {c.stream} · {c.exam} · {c.fees}

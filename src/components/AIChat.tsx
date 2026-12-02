@@ -138,7 +138,7 @@ export default function AIChat() {
             )}
             {error && (
               <div className="ml-auto max-w-[85%]">
-                <div className="inline-block border border-indigo-100 bg-indigo-50 p-3 text-sm text-indigo-700">
+                <div className="inline-block border border-indigo-500 bg-indigo-200 p-3 font-mono text-xs uppercase tracking-[0.14em] text-indigo-900 animate-pulse">
                   {error}
                 </div>
                 <button

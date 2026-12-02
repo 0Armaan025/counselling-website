@@ -27,9 +27,9 @@ export default async function ProgramPage({
         </a>
       </nav>
 
-      <main className="flex-1 px-6 py-12 sm:px-8 md:py-16">
-        <div className="mx-auto max-w-4xl">
-          <div className="inline-flex items-center gap-2 rounded border border-slate-200 px-3 py-1 mb-8 font-mono text-[11px] uppercase tracking-wider text-slate-700">
+      <main className="flex-1 px-6 py-16 sm:px-8 md:py-20">
+        <div className="mx-auto max-w-5xl">
+          <div className="inline-flex items-center gap-2 rounded border border-slate-300 px-3 py-1 mb-10 font-mono text-[11px] uppercase tracking-wider text-slate-600">
             <span
               style={{
                 backgroundColor: stream.accent + "20",
@@ -42,14 +42,14 @@ export default async function ProgramPage({
           <h1 className="font-display text-3xl font-semibold tracking-tight text-slate-900 mb-2 sm:text-4xl">
             {course.name}
           </h1>
-          <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-slate-700 mb-10">
+          <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-slate-700 mb-12">
             {course.duration} &bull; Entrance: {course.exam}
           </p>
 
-          <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-slate-700 mb-6">
+          <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-slate-600 mb-8">
             Top colleges for {course.name}
           </p>
-          <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+          <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
             {stream.colleges
               .filter((college) => college.courses.includes(course.name))
               .map((college) => (
@@ -59,7 +59,7 @@ export default async function ProgramPage({
           {stream.colleges.every(
             (college) => !college.courses.includes(course.name),
           ) && (
-            <p className="border border-slate-200 p-6 rounded-xl bg-slate-50 text-slate-700">
+            <p className="border border-slate-300 p-8 rounded-2xl bg-white text-slate-800">
               No colleges listed for {course.name} yet.
             </p>
           )}

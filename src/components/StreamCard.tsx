@@ -25,7 +25,7 @@ export default function StreamCard({ stream }: { stream: Stream }) {
         if (target.open) speakStreamSummary(stream.name, stream.courses.map((c) => c.name));
       }}
     >
-      <summary className="flex cursor-pointer list-none items-start justify-between gap-4 p-6 transition-colors hover:bg-indigo-50 sm:p-8 [&::-webkit-details-marker]:hidden">
+      <summary className="flex cursor-pointer list-none items-start justify-between gap-4 p-6 transition-colors hover:bg-slate-100 sm:p-8 [&::-webkit-details-marker]:hidden cursor-interactive">
         <div className="flex items-start gap-4 sm:gap-6">
           <span className="pt-1 font-mono text-xs font-semibold text-slate-900">
             {stream.index}
@@ -41,7 +41,7 @@ export default function StreamCard({ stream }: { stream: Stream }) {
               {stream.courses.map((course) => (
                 <li
                   key={course.name}
-                  className="border border-slate-200 px-2.5 py-1 rounded-lg font-mono text-[10px] uppercase tracking-[0.14em] text-slate-700 font-semibold bg-slate-50"
+                  className="border border-slate-300 px-2.5 py-1 rounded-lg font-mono text-[11px] uppercase tracking-[0.14em] text-slate-700 font-semibold bg-white"
                 >
                   {course.name}
                 </li>
@@ -53,7 +53,7 @@ export default function StreamCard({ stream }: { stream: Stream }) {
           size={18}
           strokeWidth={1.75}
           aria-hidden
-          className="mt-1 shrink-0 text-slate-500 transition-transform duration-200 group-open:rotate-180"
+          className="mt-1 shrink-0 text-slate-600 transition-transform duration-200 group-open:rotate-180"
         />
       </summary>
 
@@ -68,7 +68,7 @@ export default function StreamCard({ stream }: { stream: Stream }) {
               <li key={course.name} className="flex flex-wrap items-center justify-between gap-2 bg-white p-3 rounded-xl border border-slate-100">
                 <div>
                   <p className="text-sm font-semibold text-slate-900">{course.name}</p>
-                  <p className="mt-0.5 flex items-center gap-1.5 text-[11px] text-slate-600 font-semibold">
+                  <p className="mt-0.5 flex items-center gap-1.5 text-[11px] text-slate-800 font-semibold">
                     <Clock size={11} aria-hidden /> {course.duration}
                     <span aria-hidden>·</span>
                     {course.exam}
@@ -90,7 +90,7 @@ export default function StreamCard({ stream }: { stream: Stream }) {
               onClick={() => stream.colleges.forEach((c, i) => window.setTimeout(() => speak(c.name), i * 1800))}
               aria-label="Read out the top colleges"
               title="Read out the top colleges"
-              className="text-slate-600 font-semibold transition-colors hover:text-indigo-700"
+              className="text-slate-800 font-semibold transition-colors hover:text-indigo-700"
             >
               <Volume2 size={14} aria-hidden />
             </button>
@@ -99,7 +99,7 @@ export default function StreamCard({ stream }: { stream: Stream }) {
             {stream.colleges.map((college, position) => (
               <li
                 key={college.name}
-                className="flex flex-col gap-2 p-4 rounded-xl border border-white bg-white transition-all hover:border-indigo-200 hover:shadow-md hover:shadow-slate-200/50 group"
+                className="flex flex-col gap-2 p-4 rounded-xl border border-slate-300 bg-white transition-all hover:border-indigo-500 hover:shadow-md hover:shadow-slate-200/40 group cursor-interactive"
               >
                 <div className="flex items-start justify-between gap-3">
                   <div className="min-w-0 flex flex-col gap-1">
@@ -114,10 +114,10 @@ export default function StreamCard({ stream }: { stream: Stream }) {
                     >
                       {college.name}
                     </button>
-                    <p className="mt-1 flex items-center gap-1.5 text-[11px] text-slate-600 font-semibold">
+                    <p className="mt-1 flex items-center gap-1.5 text-[11px] text-slate-800 font-semibold">
                       <MapPin size={11} aria-hidden /> {college.city}, {college.state}
                     </p>
-                    <p className="mt-0.5 font-mono text-[10px] uppercase tracking-[0.1em] text-slate-600 font-semibold">
+                    <p className="mt-0.5 font-mono text-[10px] uppercase tracking-[0.1em] text-slate-800 font-semibold">
                       {college.exam} · {college.fees}
                     </p>
                   </div>
@@ -138,7 +138,7 @@ export default function StreamCard({ stream }: { stream: Stream }) {
                       onClick={() => speakCollege(college.name, college.city, college.fees)}
                       aria-label={`Hear about ${college.name}`}
                       title={`Hear about ${college.name}`}
-                      className="inline-flex items-center gap-1 font-mono text-[10px] uppercase tracking-[0.14em] text-slate-600 font-semibold transition-colors hover:text-indigo-700"
+                      className="inline-flex items-center gap-1 font-mono text-[10px] uppercase tracking-[0.14em] text-slate-800 font-semibold transition-colors hover:text-indigo-700"
                     >
                       <Volume2 size={11} aria-hidden /> Hear
                     </button>
