@@ -45,3 +45,6 @@ next-env.d.ts
 
 # Playwright MCP capture artifacts
 .playwright-mcp/
+
+# fee research temp
+.fees_tmp/
