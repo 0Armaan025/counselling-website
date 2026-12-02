@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { motion } from "framer-motion";
 import {
   ChevronDown,
   Clock,
@@ -15,6 +16,19 @@ import { speak, speakCollege, speakStreamSummary } from "@/lib/speech";
 import BookmarkButton from "./BookmarkButton";
 import CollegeDetailBox from "./CollegeDetailBox";
 
+const cardVariants = {
+  hidden: { opacity: 0, y: 14 },
+  visible: { opacity: 1, y: 0, transition: { duration: 0.45 } },
+};
+
+const containerVariants = {
+  hidden: { opacity: 0 },
+  visible: {
+    opacity: 1,
+    transition: { staggerChildren: 0.06, delayChildren: 0.1 },
+  },
+};
+
 export default function StreamCard({ stream }: { stream: Stream }) {
   const [openCollege, setOpenCollege] = useState<string | null>(null);
   return (
@@ -25,7 +39,7 @@ export default function StreamCard({ stream }: { stream: Stream }) {
         if (target.open) speakStreamSummary(stream.name, stream.courses.map((c) => c.name));
       }}
     >
-      <summary className="flex cursor-pointer list-none items-start justify-between gap-4 p-6 transition-colors hover:bg-slate-100 sm:p-8 [&::-webkit-details-marker]:hidden cursor-interactive">
+      <summary className="flex cursor-pointer list-none items-start justify-between gap-4 p-6 transition-colors hover:bg-slate-100 sm:p-8 [&::-webkit-details-marker]:hidden">
         <div className="flex items-start gap-4 sm:gap-6">
           <span className="pt-1 font-mono text-xs font-semibold text-slate-900">
             {stream.index}
@@ -95,11 +109,18 @@ export default function StreamCard({ stream }: { stream: Stream }) {
               <Volume2 size={14} aria-hidden />
             </button>
           </div>
-          <ol className="divide-y border-slate-100 space-y-0">
+          <motion.ol
+            initial="hidden"
+            animate="visible"
+            variants={containerVariants}
+            className="divide-y border-slate-100 space-y-0"
+          >
             {stream.colleges.map((college, position) => (
-              <li
+              <motion.li
                 key={college.name}
-                className="flex flex-col gap-2 p-4 rounded-xl border border-slate-300 bg-white transition-all hover:border-indigo-500 hover:shadow-md hover:shadow-slate-200/40 group cursor-interactive"
+                whileHover={{ y: -2 }}
+                variants={cardVariants}
+                className="flex flex-col gap-2 p-4 rounded-xl border border-slate-300 bg-white transition-all hover:border-indigo-500 hover:shadow-md hover:shadow-slate-200/40 group"
               >
                 <div className="flex items-start justify-between gap-3">
                   <div className="min-w-0 flex flex-col gap-1">
@@ -148,9 +169,9 @@ export default function StreamCard({ stream }: { stream: Stream }) {
                 {openCollege === college.name && (
                   <CollegeDetailBox college={college} />
                 )}
-              </li>
+              </motion.li>
             ))}
-          </ol>
+          </motion.ol>
         </section>
       </div>
     </details>

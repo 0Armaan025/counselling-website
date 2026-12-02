@@ -26,7 +26,7 @@ export default function ThemeToggle() {
       aria-pressed={dark ?? false}
       aria-label="Toggle dark mode"
       title="Toggle dark mode"
-      className="inline-flex h-9 w-9 items-center justify-center border border-slate-300 text-slate-700 transition-all hover:bg-indigo-100 hover:text-indigo-700 hover:border-indigo-400 active:scale-95 cursor-interactive"
+      className="inline-flex h-9 w-9 items-center justify-center border border-slate-300 text-slate-700 transition-all hover:bg-indigo-100 hover:text-indigo-700 hover:border-indigo-400 active:scale-95"
     >
       {dark === null ? (
         <span className="h-[17px] w-[17px]" aria-hidden />

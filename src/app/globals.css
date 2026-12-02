@@ -29,7 +29,6 @@ body {
   background-size: 26px 26px, 20px 20px, 20px 20px;
   line-height: 1.6;
   @apply text-base;
-  cursor: none;
 }
 
 ::selection {
@@ -40,52 +39,6 @@ body {
 :focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 2px;
-}
-
-/* Custom cursor */
-.cursor-dot {
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 8px;
-  height: 8px;
-  background: var(--accent);
-  border-radius: 50%;
-  pointer-events: none;
-  z-index: 999999;
-  transform: translate(-50%, -50%);
-  transition: width 0.2s ease, height 0.2s ease, background 0.2s ease;
-}
-
-.cursor-outline {
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 44px;
-  height: 44px;
-  border: 1.5px solid rgba(79, 70, 229, 0.45);
-  border-radius: 50%;
-  pointer-events: none;
-  z-index: 999998;
-  transform: translate(-50%, -50%);
-  transition: width 0.25s ease, height 0.25s ease, border-color 0.25s ease;
-}
-
-a, button, [role="button"], input, label, .cursor-interactive {
-  cursor: none;
-}
-a:hover .cursor-outline, button:hover .cursor-outline, [role="button"]:hover .cursor-outline,
-.cursor-interactive:hover .cursor-outline {
-  width: 72px;
-  height: 72px;
-  border-color: var(--accent);
-  background: rgba(79, 70, 229, 0.10);
-}
-a:hover .cursor-dot, button:hover .cursor-dot, [role="button"]:hover .cursor-dot,
-.cursor-interactive:hover .cursor-dot {
-  width: 12px;
-  height: 12px;
-  background: var(--accent);
 }
 
 @layer components {
@@ -99,13 +52,13 @@ a:hover .cursor-dot, button:hover .cursor-dot, [role="button"]:hover .cursor-dot
     @apply border border-slate-300 bg-white rounded-2xl p-6 shadow-sm transition-all hover:shadow-lg hover:shadow-slate-200/40;
   }
   .btn {
-    @apply inline-flex items-center justify-center gap-2 border border-slate-300 bg-indigo-600 text-white px-6 py-3 font-sans text-base font-semibold tracking-wide rounded-2xl transition-all hover:bg-indigo-700 focus-visible:ring-2 focus-visible:ring-indigo-500 active:scale-95 cursor-interactive;
+    @apply inline-flex items-center justify-center gap-2 border border-slate-300 bg-indigo-600 text-white px-6 py-3 font-sans text-base font-semibold tracking-wide rounded-2xl transition-all hover:bg-indigo-700 focus-visible:ring-2 focus-visible:ring-indigo-500 active:scale-95;
   }
   .btn-ghost {
-    @apply inline-flex items-center gap-2 border border-slate-300 px-6 py-3 font-sans text-base font-semibold text-slate-700 rounded-2xl transition-all hover:bg-slate-100 hover:text-indigo-700 hover:border-indigo-400 active:scale-95 cursor-interactive;
+    @apply inline-flex items-center gap-2 border border-slate-300 px-6 py-3 font-sans text-base font-semibold text-slate-700 rounded-2xl transition-all hover:bg-slate-100 hover:text-indigo-700 hover:border-indigo-400 active:scale-95;
   }
   .btn-outline {
-    @apply inline-flex items-center gap-2 border border-slate-300 px-6 py-3 font-sans text-base font-semibold text-slate-700 rounded-2xl transition-all hover:bg-slate-100 active:scale-95 cursor-interactive;
+    @apply inline-flex items-center gap-2 border border-slate-300 px-6 py-3 font-sans text-base font-semibold text-slate-700 rounded-2xl transition-all hover:bg-slate-100 active:scale-95;
   }
   .section {
     @apply border-t border-slate-200;
@@ -145,7 +98,7 @@ a:hover .cursor-dot, button:hover .cursor-dot, [role="button"]:hover .cursor-dot
     @apply inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-blue-100 text-blue-800 font-mono text-[10px] font-semibold uppercase tracking-[0.14em];
   }
   .stream-card {
-    @apply flex flex-col items-center gap-3 w-full sm:w-64 rounded-2xl border border-slate-300 bg-white p-6 text-center transition-all hover:shadow-lg hover:shadow-slate-200/40 hover:-translate-y-1 cursor-interactive;
+    @apply flex flex-col items-center gap-3 w-full sm:w-64 rounded-2xl border border-slate-300 bg-white p-6 text-center transition-all hover:shadow-lg hover:shadow-slate-200/40 hover:-translate-y-1;
   }
   .stream-card .icon-wrap {
     @apply flex h-12 w-12 shrink-0 items-center justify-center rounded-full mx-auto bg-indigo-100;
@@ -181,5 +134,32 @@ a:hover .cursor-dot, button:hover .cursor-dot, [role="button"]:hover .cursor-dot
   }
   .animate-slide-down {
     animation: slideDown 220ms ease-out forwards;
+  }
+
+  /* Reveal animations */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(18px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .reveal {
+    opacity: 0;
+  }
+  .reveal-visible {
+    animation: fadeUp 0.7s ease-out forwards;
+  }
+
+  /* Improved cards */
+  .card {
+    @apply border border-slate-200 bg-white rounded-2xl p-6 shadow-sm transition-all duration-300 hover:shadow-xl hover:shadow-indigo-50/40 hover:-translate-y-1 hover:border-indigo-200;
+  }
+
+  /* Accent pill / tag */
+  .accent-pill {
+    @apply inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-semibold uppercase tracking-wider bg-indigo-50 text-indigo-700 border border-indigo-100;
+  }
+
+  /* Section divider */
+  .section-divider {
+    @apply mb-16 border-t border-slate-100;
   }
 }

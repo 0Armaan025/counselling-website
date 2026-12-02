@@ -19,7 +19,7 @@ export default async function StreamPage({
       <nav className="border-b border-slate-200 px-6 py-4">
         <a
           href="/"
-          className="flex items-center gap-2 font-mono text-[11px] uppercase tracking-wider text-slate-600 hover:text-indigo-700 cursor-interactive"
+          className="flex items-center gap-2 font-mono text-[11px] uppercase tracking-wider text-slate-600 hover:text-indigo-700"
         >
           <span aria-hidden>←</span> Back to paths
         </a>

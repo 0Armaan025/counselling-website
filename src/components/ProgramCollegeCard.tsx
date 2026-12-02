@@ -1,6 +1,7 @@
 "use client";
 
 import { speak } from "@/lib/speech";
+import { motion } from "framer-motion";
 import type { College } from "@/data/streams";
 
 interface ProgramCollegeCardProps {
@@ -11,7 +12,9 @@ export default function ProgramCollegeCard({
   college,
 }: ProgramCollegeCardProps) {
   return (
-    <article
+    <motion.article
+      whileHover={{ y: -6, scale: 1.02 }}
+      whileTap={{ scale: 0.98 }}
       className="card p-6 rounded-2xl shadow-sm transition-all hover:border-indigo-400 hover:shadow-md hover:shadow-slate-200/40"
     >
       <span className="font-mono text-[10px] uppercase tracking-[0.18em] text-slate-800 font-semibold">
@@ -41,6 +44,6 @@ export default function ProgramCollegeCard({
       <p className="mt-4 text-sm text-slate-900 leading-relaxed">
         {college.famousFor ?? "Strong academics and graduate outcomes."}
       </p>
-    </article>
+    </motion.article>
   );
 }
