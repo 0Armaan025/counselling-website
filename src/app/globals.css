@@ -59,7 +59,7 @@ body {
     @apply w-full border border-slate-200 bg-white px-3 py-2.5 font-sans text-base text-slate-900 placeholder:text-slate-400 rounded-2xl transition-colors focus:border-indigo-500 focus:outline-none;
   }
   .college-box {
-    @apply mt-4 p-6 rounded-2xl border border-indigo-200 bg-white shadow-sm;
+    @apply mt-4 p-6 rounded-2xl border border-indigo-500 bg-white shadow-sm;
     border-left: 4px solid #4f46e5;
   }
   .college-box h3 {
